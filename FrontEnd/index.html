@@ -269,6 +269,13 @@
     <form id="sf">
       <label>Título<input required placeholder="Nome do livro"></label>
       <label>Autor<input required placeholder="Nome do autor"></label>
+
+      <div class="campo-imagem">
+        <label for="imagemLivro">Foto do livro</label>
+        <input type="file" id="imagemLivro" accept="image/*" />
+        <img id="previewLivro" alt="Prévia da capa do livro" style="display: none; max-width: 140px; margin-top: 8px; border-radius: 6px;" />
+      </div>
+      
       <div class="two">
         <label>Preço<input required type="number" step=".01" placeholder="39,90"></label>
         <label>Estado<select><option>Usado</option><option>Novo</option></select></label>
