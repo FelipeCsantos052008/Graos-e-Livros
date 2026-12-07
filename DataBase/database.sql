@@ -26,6 +26,7 @@ CREATE TABLE pedidos(
 CREATE TABLE livros(
 	id_livro INT PRIMARY KEY AUTO_INCREMENT,
 	nome varchar(255),
+	sinopse longtext,
 	genero VARCHAR(100),
 	autor VARCHAR(100),
 	quantidade INT,
