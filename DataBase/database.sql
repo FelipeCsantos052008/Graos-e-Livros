@@ -6,7 +6,7 @@ USE grainsandpages;
 CREATE TABLE usuarios(
 	id_usuario INT PRIMARY KEY AUTO_INCREMENT,
 	nome VARCHAR(100),
-	email VARCHAR(256),
+	email VARCHAR(256) UNIQUE,
 	senha VARCHAR(256),
 	idade INT
 );
@@ -25,6 +25,7 @@ CREATE TABLE pedidos(
 
 CREATE TABLE livros(
 	id_livro INT PRIMARY KEY AUTO_INCREMENT,
+	nome varchar(255),
 	genero VARCHAR(100),
 	autor VARCHAR(100),
 	quantidade INT,
