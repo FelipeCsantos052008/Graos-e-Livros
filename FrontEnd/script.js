@@ -55,7 +55,6 @@ function renderFavorites() {
   $$('.heart').forEach(h => h.classList.toggle('active', favorites.has(+h.closest('.book-card').dataset.id)));
 }
 /*----------- Vender ---------- */
-
 // Mostra prévia e converte a imagem para Base64 ao escolher o arquivo
 inputImagem.addEventListener("change", () => {
   const arquivo = inputImagem.files[0];
