@@ -1,0 +1,10 @@
+@base-url = http://localhost:3000
+
+POST {{base-url}}/login
+Content-Type: application/json
+
+{
+    "nome": "lucas",
+    "email": "email@email",
+    "senha": "12345"
+}
