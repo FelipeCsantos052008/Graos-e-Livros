@@ -29,7 +29,7 @@ async function cadastrar(event) {
   
   if (response.ok) {
     texto.textContent = reqData.message
-    window.location.href = "login.html"
+    setTimeout(()=>{window.location.href = "login.html"},3000)
   } else {
     texto.textContent = reqData.message
   }

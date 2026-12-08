@@ -20,5 +20,5 @@ Content-Type: application/json
 }
 
 ### @name pegar_livros
-GET {{base_url}}/livros?status=novo
+GET {{base_url}}/livros?status=usado
 Content-Type: application/json

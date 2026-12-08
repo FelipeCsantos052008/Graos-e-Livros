@@ -9,7 +9,7 @@ async function logar(event) {
   let senha = data.get("senha")
 
   if (localStorage.getItem("token") !== null) {
-    texto.textContent = "Já logado"
+    localStorage.removeItem("token")
     return
   }
   
@@ -32,9 +32,9 @@ async function logar(event) {
     const dados = await response.json()
     
     if (response.ok) {
+      texto.textContent = dados.message
       localStorage.setItem("token", dados.token)
-      console.log(dados.message)
-      window.location.href = "index.html"
+      setTimeout(() => { window.location.href = "index.html"}, 3000)
     } else {
       texto.textContent = dados.message
       throw new Error(dados.message || "Erro")
