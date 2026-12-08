@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS livros(
 	sinopse longtext,
 	genero VARCHAR(100),
 	autor VARCHAR(100),
+	estado ENUM('novo', 'usado') NOT NULL DEFAULT 'usado',
 	quantidade INT,
 	preco DECIMAL(6,2),
 	data_publicacao TIMESTAMP
