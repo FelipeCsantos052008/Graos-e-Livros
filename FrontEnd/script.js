@@ -3,6 +3,9 @@
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const inputImagem = document.getElementById("imagemLivro");
+const previewImagem = document.getElementById("previewLivro");
+let imagemBase64 = "";
 
 let category = 'Todos';
 let query = '';
@@ -50,6 +53,49 @@ function renderFavorites() {
   }
   $('#favCount').textContent = `${favorites.size} salvos`;
   $$('.heart').forEach(h => h.classList.toggle('active', favorites.has(+h.closest('.book-card').dataset.id)));
+}
+/*----------- Vender ---------- */
+// Mostra prévia e converte a imagem para Base64 ao escolher o arquivo
+inputImagem.addEventListener("change", () => {
+  const arquivo = inputImagem.files[0];
+  if (!arquivo) return;
+
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    imagemBase64 = leitor.result; // string "data:image/..."
+    previewImagem.src = imagemBase64;
+    previewImagem.style.display = "block";
+  };
+  leitor.readAsDataURL(arquivo);
+});
+
+// Ao enviar o formulário do anúncio
+function salvarAnuncio(event) {
+  event.preventDefault();
+
+  const titulo = document.getElementById("titulo").value.trim();
+  const autor = document.getElementById("autor").value.trim();
+  const preco = document.getElementById("preco").value;
+  const estado = document.getElementById("estado").value;
+
+  const anunciosSalvos = JSON.parse(localStorage.getItem("anunciosGraoPagina")) || [];
+
+  const novoAnuncio = {
+    id: Date.now(),
+    titulo,
+    autor,
+    preco,
+    estado,
+    imagem: imagemBase64 // fica salvo junto com o anúncio
+  };
+
+  anunciosSalvos.push(novoAnuncio);
+  localStorage.setItem("anunciosGraoPagina", JSON.stringify(anunciosSalvos));
+
+  // Limpa estado da imagem após salvar
+  imagemBase64 = "";
+  previewImagem.style.display = "none";
+  previewImagem.src = "";
 }
 
 /* ---------- sacola ---------- */

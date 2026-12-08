@@ -267,15 +267,21 @@
     <h2>Venda seu <em>livro.</em></h2>
     <p>Uma área preparada para receber seus anúncios.</p>
     <form id="sf">
-      <label>Título<input required placeholder="Nome do livro"></label>
-      <label>Autor<input required placeholder="Nome do autor"></label>
-      <div class="two">
-        <label>Preço<input required type="number" step=".01" placeholder="39,90"></label>
-        <label>Estado<select><option>Usado</option><option>Novo</option></select></label>
-      </div>
-      <button class="primary wide">Publicar anúncio →</button>
-    </form>
+  <label>Título<input id="titulo" required placeholder="Nome do livro"></label>
+  <label>Autor<input id="autor" required placeholder="Nome do autor"></label>
+  
+  <!-- Campo da imagem-->
+  <div class="campo-imagem">
+    <label for="imagemLivro">Foto do livro</label>
+    <input type="file" id="imagemLivro" accept="image/*" />
+    <img id="previewLivro" alt="Prévia da capa do livro" style="display: none; max-width: 140px; margin-top: 8px; border-radius: 6px;" />
   </div>
+  <div class="two">
+    <label>Preço<input id="preco" required type="number" step=".01" placeholder="39,90"></label>
+    <label>Estado<select id="estado"><option>Usado</option><option>Novo</option></select></label>
+  </div>
+  <button class="primary wide">Publicar anúncio →</button>
+</form>
 </div>
 
 <script src="script.js"></script>
