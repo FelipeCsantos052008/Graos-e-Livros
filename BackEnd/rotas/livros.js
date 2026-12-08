@@ -68,4 +68,11 @@ router.get("/livros", async (req,res) => {
   })
 })
 
+router.post("/vender", (req,res) => {
+  const { genre, name, quantity, author, price, status, usuario } = req.body
+  if (genre === null || name == null || quantity === null || author === null || price === null || status === null || usuario == null) {
+    return res.status(400).json({message: "Faltando informações seu jumento"})
+  }
+})
+
 export default router
