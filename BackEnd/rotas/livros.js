@@ -4,9 +4,63 @@ import db from "../db.js"
 const router = express.Router()
 
 router.get("/livros", async (req,res) => {
-  const { genre, name, quantity, synopsis, author, page } = req.query
-  db.execute("SELECT genero,nome,quantidade,sinopse,autor,preco FROM livros WHERE genero = ? and  LIMIT 30 OFFSET ?", [])
+  const { genre, name, quantity, author, price, page } = req.query
+
+  const page_index = Math.max(1, parseInt(page, 10) || 1)
+  const limit = 30
+  const offset = (page_index - 1) * limit
+
+  const conditions= []
+  const params= []
+
+  if (genre) {
+    conditions.push("genero = ?")
+    params.push(genre)
+  }
+
+  if (name) {
+    conditions.push("nome LIKE ?")
+    params.push(`%${name}%`)
+  }
+
+  if (author) {
+    conditions.push("autor LIKE ?")
+    params.push(`%${author}%`)
+  }
   
+  if (quantity !== undefined && quantity !== '') {
+    conditions.push("quantidade >= ?")
+    params.push(Number(quantity))
+  }
+
+  if (price !== undefined && price !== '') {
+    conditions.push("preco <= ?")
+    params.push(Number(price))
+  }
+  
+  let where_clause = conditions.length > 0
+  ? `WHERE ${conditions.join(" AND ")}` : ''
+
+  let sql_query = `SELECT genero,nome,quantidade,sinopse,autor,preco 
+    FROM livros ${where_clause} LIMIT ? OFFSET ?`
+  
+  params.push(limit,offset)
+  
+  const query = await db.execute(sql_query, params)
+
+  if (query.length === 0) {
+    return res.status(404).json({
+      message: "Nenhum livro encontrado"
+    })
+  }
+
+  return res.status(200).json({
+    message: "Livros encontrados",
+    body: {
+      found_books: query.length,
+      books: query
+    }
+  })
 })
 
 export default router

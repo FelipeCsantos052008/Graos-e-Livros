@@ -1,6 +1,16 @@
-@base-url = http://localhost:3000
+@base_url = http://localhost:3000
 
-POST {{base-url}}/login
+### @name logar
+POST {{base_url}}/login
+Content-Type: application/json
+
+{
+    "email": "email@email",
+    "senha": "12345"
+}
+
+### @name cadastrar
+POST {{base_url}}/cadastro
 Content-Type: application/json
 
 {
@@ -8,3 +18,7 @@ Content-Type: application/json
     "email": "email@email",
     "senha": "12345"
 }
+
+### @name pegar_livros
+GET {{base_url}}/livros?price=50
+Content-Type: application/json

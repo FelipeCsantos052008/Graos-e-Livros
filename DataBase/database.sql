@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS grainsandpages;
 
 USE grainsandpages;
 
-CREATE TABLE usuarios(
+CREATE TABLE IF NOT EXISTS usuarios(
 	id_usuario INT PRIMARY KEY AUTO_INCREMENT,
 	nome VARCHAR(100),
 	email VARCHAR(256) UNIQUE,
@@ -11,7 +11,19 @@ CREATE TABLE usuarios(
 	idade INT
 );
 
-CREATE TABLE pedidos(
+CREATE TABLE IF NOT EXISTS livros(
+	id_livro INT PRIMARY KEY AUTO_INCREMENT,
+	nome varchar(255),
+	sinopse longtext,
+	genero VARCHAR(100),
+	autor VARCHAR(100),
+	estado ENUM('novo', 'usado') NOT NULL DEFAULT 'usado',
+	quantidade INT,
+	preco DECIMAL(6,2),
+	data_publicacao TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS pedidos(
 	id_pedido INT PRIMARY KEY AUTO_INCREMENT,
 	id_livro INT NOT NULL,
 	id_usuario INT,
@@ -19,17 +31,6 @@ CREATE TABLE pedidos(
 	preco INT,
 	data_compra TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 	data_entrega TIMESTAMP,
-	CONSTRAINT pedidos_usr_fk FOREIGN KEY(id_usuario) REFERENCES usuarios(id_usuario),
-	CONSTRAINT pedidos_livros FOREIGN KEY(id_livro) REFERENCES livros(id_livro)
-);
-
-CREATE TABLE livros(
-	id_livro INT PRIMARY KEY AUTO_INCREMENT,
-	nome varchar(255),
-	sinopse longtext,
-	genero VARCHAR(100),
-	autor VARCHAR(100),
-	quantidade INT,
-	preco INT,
-	data_publicacao TIMESTAMP
+	CONSTRAINT pedidos_usr_fk FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+	CONSTRAINT pedidos_livros FOREIGN KEY (id_livro) REFERENCES livros(id_livro)
 );
