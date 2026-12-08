@@ -1,13 +1,17 @@
-let nome = document.querySelector('[name="nome"]')
-let email = document.querySelector('[name="email"]')
-let senha = document.querySelector('[name="senha"]')
+let form = document.getElementById("form-cadastro")
 
-let texto = document.querySelector('[name="mensagem"]')
 
-async function cadastrar() {
-  const nomeNovo = String(nome.value)
-  const emailNovo = String(email.value)
-  const senhaNovo = String(senha.value)
+let texto = form.querySelector('[name="mensagem"]')
+
+async function cadastrar(event) {
+  event.preventDefault()
+  let formData = new FormData(form)
+  let nome = formData.get("nome")
+  let email = formData.get("email")
+  let senha = formData.get("senha")
+  if (nome == null || senha == null || email == null) {
+    texto.textContent = "Faltando informações"
+  }
   
   const response = await fetch("http://localhost:3000/cadastro", {
     method: "POST",
@@ -15,18 +19,20 @@ async function cadastrar() {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      nome: nomeNovo,
-      email: emailNovo,
-      senha: senhaNovo
+      nome: nome,
+      email: email,
+      senha: senha
     })
   })
 
+  let reqData = await response.json()
+  
   if (response.ok) {
-    mensagem.value = response.body.message
+    texto.textContent = reqData.message
     window.location.href = "login.html"
   } else {
-    mensagem.value = "Não foi possivel cadastrar"
+    texto.textContent = reqData.message
   }
 }
 
-document.getElementById("cadastrar").addEventListener("click", cadastrar)
+form.addEventListener("submit", cadastrar)

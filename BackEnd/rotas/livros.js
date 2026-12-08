@@ -4,7 +4,7 @@ import db from "../db.js"
 const router = express.Router()
 
 router.get("/livros", async (req,res) => {
-  const { genre, name, quantity, author, price, page } = req.query
+  const { genre, name, quantity, author, price,status, page } = req.query
 
   const page_index = Math.max(1, parseInt(page, 10) || 1)
   const limit = 30
@@ -27,6 +27,11 @@ router.get("/livros", async (req,res) => {
     conditions.push("autor LIKE ?")
     params.push(`%${author}%`)
   }
+
+  if (status) {
+    conditions.push("estado=?")
+    params.push(status)
+  }
   
   if (quantity !== undefined && quantity !== '') {
     conditions.push("quantidade >= ?")
@@ -41,7 +46,7 @@ router.get("/livros", async (req,res) => {
   let where_clause = conditions.length > 0
   ? `WHERE ${conditions.join(" AND ")}` : ''
 
-  let sql_query = `SELECT genero,nome,quantidade,sinopse,autor,preco 
+  let sql_query = `SELECT genero,nome,quantidade,sinopse,autor,preco,estado 
     FROM livros ${where_clause} LIMIT ? OFFSET ?`
   
   params.push(limit,offset)
