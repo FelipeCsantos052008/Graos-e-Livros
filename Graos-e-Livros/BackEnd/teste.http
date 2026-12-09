@@ -1,0 +1,39 @@
+@base_url = http://localhost:3000
+
+### @name logar
+POST {{base_url}}/login
+Content-Type: application/json
+
+{
+    "email": "email@email",
+    "senha": "12345"
+}
+
+### @name cadastrar
+POST {{base_url}}/cadastro
+Content-Type: application/json
+
+{
+    "nome": "lucas",
+    "email": "email@email",
+    "senha": "12345"
+}
+
+### @name pegar_livros
+GET {{base_url}}/livros?status=usado
+Content-Type: application/json
+
+### @name vender_livro
+POST {{base_url}}/vender
+Content-Type: application/json
+Cookie: token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiaWF0IjoxNzk2ODIyNjEzLCJleHAiOjE3OTY4MjYyMTN9.aDPRf5PBStwAs7TgwHIIckklFI25WiFF4QE3znEvXIY"
+
+{
+    "genre": "Fantasia",
+    "name": "Harry Potter e a Pedra filosofal",
+    "quantity": "5",
+    "author": "J.K Rowling",
+    "price": "45",
+    "status": "usado"
+    
+}
