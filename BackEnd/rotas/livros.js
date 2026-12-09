@@ -1,5 +1,6 @@
 import express from "express"
 import db from "../db.js"
+import jwt from "jsonwebtoken";
 
 const router = express.Router()
 
@@ -73,8 +74,8 @@ router.post("/vender", async (req,res) => {
   if (genre === null || name == null || quantity === null || author === null || price === null || status === null || usuario == null) {
     return res.status(400).json({message: "Faltando informações seu jumento"})
   }
-
-  const query = await db.query("INSERT INTO livros(genero,name,quantidade)")
+  const decoded = jwt.verify(String(usuario), process.env.SECRET, { algorithms: ["HS256"] })
+  const query = await db.query("INSERT INTO livros(genero,name,quantidade,autor,preco,status,vendedor) VALUES (?,?,?,?,?,?,?)", [genre,name,quantity,author,price,status,usuario])
 })
 
 export default router
