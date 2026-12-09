@@ -7,11 +7,6 @@ async function logar(event) {
   
   let email = data.get("email")
   let senha = data.get("senha")
-
-  if (localStorage.getItem("token") !== null) {
-    localStorage.removeItem("token")
-    return
-  }
   
   try {
     if (email == null || senha == null) {
@@ -23,22 +18,22 @@ async function logar(event) {
       headers: {
         "Content-Type": "application/json"
       },
+      credentials: "include",
       body: JSON.stringify({
-        email: email,
-        senha: senha
+        email,
+        senha
       })
     })
 
     const dados = await response.json()
     
-    if (response.ok) {
-      texto.textContent = dados.message
-      localStorage.setItem("token", dados.token)
-      setTimeout(() => { window.location.href = "index.html"}, 3000)
-    } else {
+    if (!response.ok) {
       texto.textContent = dados.message
       throw new Error(dados.message || "Erro")
     }
+    
+    texto.textContent = dados.message
+    setTimeout(() => { window.location.href = "index.html"}, 3000)
   } catch (erro) {
     console.log(erro)
   }

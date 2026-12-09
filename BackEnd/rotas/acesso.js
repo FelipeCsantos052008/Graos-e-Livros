@@ -31,6 +31,18 @@ router.post("/cadastro", async (req,res) => {
 
 router.post("/login", async (req,res) => {
   try {
+
+    const cookieToken = req.cookies.token;
+
+    if (!verificar_token(cookieToken)) {
+      res.clearCookie("token", {
+        path: "/",
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      });
+    }
+    
     const { email, senha } = req.body
     if (!email || !senha) {
       return res.status(400).json({message: "Faltando informações"})
@@ -49,14 +61,22 @@ router.post("/login", async (req,res) => {
     }
 
     const token = jwt.sign({
-      id: query[0].id,
-      email: query[0].email,
-      nome: query[0].nome
-    }, process.env.SECRET)
+      id: query[0].id_usuario,
+    }, process.env.SECRET,
+      {
+      expiresIn: "1h"
+    })
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+      path: "/",
+      secure: process.env.NODE_ENV == "production"
+    })
     
     return res.status(200).json({
       message: "Acesso autorizado",
-      token: token
     })
   } catch (erro) {
     console.log(erro)
@@ -66,5 +86,21 @@ router.post("/login", async (req,res) => {
       })
   }
 })
+
+
+function verificar_token(token) {
+  if (typeof token === "string" && token.trim() !== "") {
+    try {
+      const payloadAtual = jwt.verify(token, process.env.JWT_SECRET, {
+        algorithms: ["HS256"],
+      });
+
+      return true
+    } catch {
+      return false
+    }
+  }
+  return false
+}
 
 export default router

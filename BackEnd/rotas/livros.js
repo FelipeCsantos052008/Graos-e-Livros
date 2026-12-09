@@ -70,12 +70,30 @@ router.get("/livros", async (req,res) => {
 })
 
 router.post("/vender", async (req,res) => {
-  const { genre, name, quantity, author, price, status, usuario } = req.body
-  if (genre === null || name == null || quantity === null || author === null || price === null || status === null || usuario == null) {
-    return res.status(400).json({message: "Faltando informações seu jumento"})
+  const { genre, name, quantity, author, price, status} = req.body
+  if (genre === null || name == null || quantity === null || author === null || price === null || status === null) {
+    return res.status(400).json({message: "Faltando informações"})
   }
-  const decoded = jwt.verify(String(usuario), process.env.SECRET, { algorithms: ["HS256"] })
-  const query = await db.query("INSERT INTO livros(genero,name,quantidade,autor,preco,status,vendedor) VALUES (?,?,?,?,?,?,?)", [genre,name,quantity,author,price,status,usuario])
+  try {
+    const decoded = jwt.verify(String(req.cookies?.token), process.env.SECRET, { algorithms: ["HS256"] })
+    const query = await db.query("INSERT INTO livros(genero,nome,quantidade,autor,preco,estado,vendedor) VALUES (?,?,?,?,?,?,?)",
+      [genre, name, quantity, author, price, status, decoded.id])
+    if (query.affectedRows <= 0) {
+      return res.status(500).json({
+        message: "Não foi possível colocar o livro a venda"
+      })
+    }
+    
+    return res.status(201).json({
+      message: "Livro posto a venda com sucesso"
+    })
+    
+  } catch (erro) {
+    console.log(erro)
+    res.status(401).json({
+      message: "Acesso negado"
+    })
+  }
 })
 
 export default router
