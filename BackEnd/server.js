@@ -1,9 +1,13 @@
 import express from "express"
 import cors from "cors"
 import "dotenv/config"
+import db from "./db.js"
+import {seedLivros} from "./initiate.js"
 import cookieParser from "cookie-parser"
 import routerLogin from "./rotas/acesso.js"
 import routerBooks from "./rotas/livros.js"
+
+seedLivros(db,1)
 
 const app = express()
 
