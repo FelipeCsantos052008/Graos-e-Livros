@@ -11,16 +11,18 @@ CREATE TABLE IF NOT EXISTS usuarios (
     idade INT
 );
 
-CREATE TABLE IF NOT EXISTS livros(
-	id_livro INT PRIMARY KEY AUTO_INCREMENT,
-	nome varchar(255),
-	sinopse longtext,
-	genero VARCHAR(100),
-	autor VARCHAR(100),
-	estado ENUM('novo', 'usado') NOT NULL DEFAULT 'usado',
-	quantidade INT,
-	preco DECIMAL(6,2),
-	data_publicacao TIMESTAMP
+CREATE TABLE IF NOT EXISTS livros (
+    id_livro INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(255),
+    sinopse LONGTEXT,
+    genero VARCHAR(100),
+    autor VARCHAR(100),
+    estado ENUM('novo', 'usado') NOT NULL DEFAULT 'usado',
+    quantidade INT,
+    preco DECIMAL(6,2),
+    vendedor INT NOT NULL,
+    data_venda TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    CONSTRAINT vendedor_livro_fk FOREIGN KEY(vendedor) REFERENCES usuarios(id_usuario)
 );
 
 CREATE TABLE IF NOT EXISTS pedidos (
