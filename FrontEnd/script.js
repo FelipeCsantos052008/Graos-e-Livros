@@ -70,28 +70,46 @@ inputImagem.addEventListener("change", () => {
 });
 
 // Ao enviar o formulário do anúncio
-function salvarAnuncio(event) {
+async function salvarAnuncio(event) {
   event.preventDefault();
 
   const titulo = document.getElementById("titulo").value.trim();
   const autor = document.getElementById("autor").value.trim();
+  const genero = document.getElementById("genero").value.trim();
+  const sinopse = document.getElementById("sinopse").value.trim();
   const preco = document.getElementById("preco").value;
   const estado = document.getElementById("estado").value;
+  const quantidade = document.getElementById("quantidade").value
 
-  const anunciosSalvos = JSON.parse(localStorage.getItem("anunciosGraoPagina")) || [];
-
-  const novoAnuncio = {
-    id: Date.now(),
+  const informacoes = {
     titulo,
     autor,
+    genero,
+    sinopse,
     preco,
     estado,
-    imagem: imagemBase64 // fica salvo junto com o anúncio
+    quantidade,
   };
 
-  anunciosSalvos.push(novoAnuncio);
-  localStorage.setItem("anunciosGraoPagina", JSON.stringify(anunciosSalvos));
+  if (imagemBase64 !== "") {
+    informacoes.image = imagemBase64
+  }
 
+  console.log(informacoes)
+  const status = await enviar("vender",{
+    genre: informacoes.genero,
+    name: informacoes.titulo,
+    author: informacoes.autor,
+    synopse: informacoes.sinopse,
+    price: Number(informacoes.preco),
+    status: informacoes.estado,
+    quantity: Number(informacoes.quantidade),
+    image: informacoes.image
+  })
+
+  if (!status) {
+    toast("Erro ao adicionar o livro")
+  }
   // Limpa estado da imagem após salvar
   imagemBase64 = "";
   previewImagem.style.display = "none";
@@ -120,7 +138,7 @@ function renderCart() {
 }
 
 /* ---------- janelas ---------- */
-const open  = el => { el.hidden = false; };
+const openElement  = el => { el.hidden = false; };
 const closeAll = () => $$('.modal-backdrop, .drawer-backdrop').forEach(m => m.hidden = true);
 
 function openDetail(card) {
@@ -131,7 +149,7 @@ function openDetail(card) {
   $('#dAuthor').textContent = card.dataset.author;
   $('#dPrice').textContent = `R$ ${card.dataset.price}`;
   $('#dAdd').dataset.id = card.dataset.id;
-  open($('#detailModal'));
+  openElement($('#detailModal'));
 }
 
 function toast(text) {
@@ -175,10 +193,10 @@ document.addEventListener('click', e => {
     addToCart($('#dAdd').dataset.id); closeAll(); return;
   }
   if (t.closest('#bag')) {
-    renderCart(); open($('#drawer')); return;
+    renderCart(); openElement($('#drawer')); return;
   }
   if (t.closest('[data-sell]')) {
-    $('#mobileNav').hidden = true; open($('#sellModal')); return;
+    $('#mobileNav').hidden = true; openElement($('#sellModal')); return;
   }
   if (t.closest('#menu')) {
     $('#mobileNav').hidden = !$('#mobileNav').hidden; return;
@@ -188,14 +206,34 @@ document.addEventListener('click', e => {
   }
 });
 
-$('#sf').addEventListener('submit', e => {
+$('#vendaForm').addEventListener('submit', async e => {
   e.preventDefault();
+  await salvarAnuncio(e)
   e.target.reset();
   closeAll();
-  toast('Anúncio enviado para demonstração');
+  toast('Livro adicionado a venda');
 });
 
 window.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
 // se uma imagem não carregar, esconde o ícone quebrado e deixa o fundo da capa aparecer
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.style.visibility = 'hidden'; }, true);
+
+async function enviar(local, objeto, type = "POST") {
+  if (typeof local !== "string" || typeof objeto !== "object" || typeof type !== "string") {
+    throw new Error("Argumento deve ser uma String")
+  }
+  const req = await fetch(`/${local}`, {
+    method: type,
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(objeto),
+  })
+
+  if (!req.ok) {
+    return false
+  }
+  return true
+}

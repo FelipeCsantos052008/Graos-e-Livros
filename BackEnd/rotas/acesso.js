@@ -72,7 +72,7 @@ router.post("/login", async (req,res) => {
       sameSite: "lax",
       maxAge: 60 * 60 * 1000,
       path: "/",
-      secure: process.env.NODE_ENV == "production"
+      secure: process.env.NODE_ENV === "production"
     })
     
     return res.status(200).json({
