@@ -20,13 +20,13 @@ Content-Type: application/json
 }
 
 ### @name pegar_livros
-GET {{base_url}}/livros?status=usado
+GET {{base_url}}/livros?name="'O herói'"
 Content-Type: application/json
 
 ### @name vender_livro
 POST {{base_url}}/vender
 Content-Type: application/json
-Cookie: token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiaWF0IjoxNzk2ODIyNjEzLCJleHAiOjE3OTY4MjYyMTN9.aDPRf5PBStwAs7TgwHIIckklFI25WiFF4QE3znEvXIY"
+Cookie: token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzk2ODUzNDUxLCJleHAiOjE3OTY4NTcwNTF9.5G-3jd-rCl92z4UJGLQs2TfYuTh3vURHlBPLkb2hlZc"
 
 {
     "genre": "Fantasia",
@@ -35,5 +35,4 @@ Cookie: token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiaWF0IjoxNzk2ODIy
     "author": "J.K Rowling",
     "price": "45",
     "status": "usado"
-    
 }

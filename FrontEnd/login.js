@@ -13,7 +13,7 @@ async function logar(event) {
       texto.textContent = "Email ou Senha ausente"
       return
     }
-    const response = await fetch("http://localhost:3000/login", {
+    const response = await fetch("/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

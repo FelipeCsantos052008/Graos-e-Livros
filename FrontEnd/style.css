@@ -924,20 +924,20 @@ footer {
   margin-bottom: 18px;
 }
 
-#sf {
+#vendaForm {
   display: grid;
   gap: 14px;
 }
 
-#sf label {
+#vendaForm label {
   display: grid;
   gap: 6px;
   font-size: 13px;
   font-weight: 600;
 }
 
-#sf input,
-#sf select {
+#vendaForm input,
+#vendaForm select {
   padding: 11px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;

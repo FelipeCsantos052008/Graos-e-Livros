@@ -13,7 +13,7 @@ async function cadastrar(event) {
     texto.textContent = "Faltando informações"
   }
   
-  const response = await fetch("http://localhost:3000/cadastro", {
+  const response = await fetch("/cadastro", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
